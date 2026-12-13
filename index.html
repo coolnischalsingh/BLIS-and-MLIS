@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IGNOU BLIS & MLIS Study Hub — Open Entry Portal</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-soft: #eef3fa;
+      --text: #10203a;
+      --muted: #52637a;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --accent: #0f766e;
+      --border: #dbe4f0;
+      --pro-bg: #fef3c7;
+      --pro-text: #92400e;
+      --free-bg: #dcfce7;
+      --free-text: #166534;
+      --shadow: 0 10px 25px rgba(16, 32, 58, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* Top Header */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 66px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--primary-dark);
+    }
+
+    .brand-badge {
+      background: var(--primary);
+      color: #fff;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.94rem;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--surface-soft);
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.86rem;
+      color: var(--text);
+    }
+
+    .lang-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 34px 0 22px;
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 55%, #0f766e 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 30px 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-pill {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: 1.85rem;
+      line-height: 1.28;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      max-width: 780px;
+      opacity: 0.95;
+      font-size: 1rem;
+      margin-bottom: 18px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-white {
+      background: #fff;
+      color: var(--primary-dark);
+    }
+
+    .btn-outline-light {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-soft {
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    /* Section Headings */
+    section {
+      padding: 22px 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .section-head h2 {
+      font-size: 1.32rem;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* IGNOU Official Portals */
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .portal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .portal-card {
+      border-radius: 14px;
+      padding: 18px;
+      color: #fff;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .g-blue { background: linear-gradient(135deg, #1d4ed8, #1e40af); }
+    .g-teal { background: linear-gradient(135deg, #0f766e, #115e59); }
+    .g-indigo { background: linear-gradient(135deg, #4338ca, #312e81); }
+    .g-amber { background: linear-gradient(135deg, #b45309, #92400e); }
+    .g-slate { background: linear-gradient(135deg, #334155, #0f172a); }
+    .g-emerald { background: linear-gradient(135deg, #047857, #065f46); }
+
+    .portal-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+
+    .portal-card p {
+      font-size: 0.86rem;
+      opacity: 0.92;
+    }
+
+    .portal-link {
+      align-self: flex-start;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    /* Course Browser */
+    .controls-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .course-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 4px 14px rgba(16, 32, 58, 0.04);
+    }
+
+    .course-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .code-pill {
+      background: var(--surface-soft);
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 4px 9px;
+      border-radius: 7px;
+    }
+
+    .type-pill {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--free-bg);
+      color: var(--free-text);
+    }
+
+    .course-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin-top: 6px;
+    }
+
+    .course-meta {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    /* Two-column Workspace (Assignment & Optional Pro) */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 4px 14px rgba(16, 32, 58, 0.04);
+    }
+
+    .panel h3 {
+      margin-bottom: 8px;
+      font-size: 1.1rem;
+    }
+
+    .form-group {
+      margin-bottom: 10px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--muted);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+      background: #fff;
+    }
+
+    .notice-box {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+    }
+
+    .pro-badge {
+      display: inline-block;
+      background: var(--pro-bg);
+      color: var(--pro-text);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .disclaimer {
+      margin-top: 24px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px 16px 36px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <div class="brand">
+        <span class="brand-badge">LIS HUB</span>
+        <span id="brandTitle">IGNOU BLIS & MLIS पोर्टल</span>
+      </div>
+
+      <nav class="nav-links">
+        <a href="#ignou-portals" id="navPortals">IGNOU पोर्टल</a>
+        <a href="#courses" id="navCourses">कोर्सेज</a>
+        <a href="#assignments" id="navAssignments">असाइनमेंट</a>
+        <a href="#optional-pro" id="navPro">वैकल्पिक प्रो</a>
+      </nav>
+
+      <div class="lang-toggle" aria-label="Language Selector">
+        <button type="button" class="lang-btn active" id="btnHi" onclick="setLang('hi')">हिन्दी</button>
+        <button type="button" class="lang-btn" id="btnEn" onclick="setLang('en')">English</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Open-Entry Hero -->
+    <section class="hero">
+      <div class="hero-card">
+        <span class="hero-pill" id="heroPill">ओपन एक्सेस • बिना लॉगिन के देखें</span>
+        <h1 id="heroHeading">IGNOU BLIS और MLIS विद्यार्थियों के लिए सरल व स्पष्ट अध्ययन मार्गदर्शिका</h1>
+        <p id="heroSubtext">
+          यहाँ कोई ज़बरदस्ती लॉगिन नहीं है। आप सीधे BLIS और MLIS के सभी कोर्सेज देख सकते हैं, आधिकारिक IGNOU रिज़ल्ट, ग्रेड कार्ड व असाइनमेंट पोर्टल पर जा सकते हैं, और चाहें तो वैकल्पिक अध्ययन सहायता चुन सकते हैं।
+        </p>
+        <div class="hero-actions">
+          <a href="#courses" class="btn btn-white" id="heroCtaCourses">कोर्स ब्राउज़ करें</a>
+          <a href="#ignou-portals" class="btn btn-outline-light" id="heroCtaPortals">IGNOU रिज़ल्ट व ग्रेड कार्ड</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- IGNOU Official Student Portals -->
+    <section id="ignou-portals">
+      <div class="section-head">
+        <div>
+          <h2 id="portalsTitle">IGNOU आधिकारिक स्टूडेंट क्विक-एक्सेस</h2>
+          <p class="section-sub" id="portalsSub">मुख्य वेबसाइट, सत्रांत परीक्षा परिणाम, ग्रेड कार्ड और असाइनमेंट लिंक नए टैब में खुलते हैं।</p>
+        </div>
+        <div class="filter-row">
+          <button type="button" class="chip active" onclick="filterPortals('all', this)" id="chipAll">सभी</button>
+          <button type="button" class="chip" onclick="filterPortals('results', this)" id="chipResults">रिज़ल्ट व ग्रेड कार्ड</button>
+          <button type="button" class="chip" onclick="filterPortals('study', this)" id="chipStudy">अध्ययन व असाइनमेंट</button>
+        </div>
+      </div>
+
+      <div class="portal-grid" id="portalGrid"></div>
+    </section>
+
+    <!-- Course Browser -->
+    <section id="courses">
+      <div class="section-head">
+        <div>
+          <h2 id="coursesTitle">BLIS और MLIS पाठ्यक्रम ब्राउज़र</h2>
+          <p class="section-sub" id="coursesSub">प्रोग्राम चुनें या कोर्स कोड (जैसे BLI-221, BLIE-227, MLI-101) से खोजें।</p>
+        </div>
+        <div class="filter-row">
+          <button type="button" class="chip active" onclick="setProgramme('ALL', this)" id="progAll">सभी (All)</button>
+          <button type="button" class="chip" onclick="setProgramme('BLIS', this)" id="progBlis">BLIS (10)</button>
+          <button type="button" class="chip" onclick="setProgramme('MLIS', this)" id="progMlis">MLIS</button>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <input
+          type="search"
+          id="courseSearch"
+          class="search-input"
+          placeholder="कोर्स कोड या विषय खोजें (उदा. BLI-223, MLI-101)..."
+          oninput="renderCourses()"
+        />
+      </div>
+
+      <div class="course-grid" id="courseGrid"></div>
+    </section>
+
+    <!-- Assignments & Optional Pro -->
+    <section id="assignments">
+      <div class="two-col">
+        <div class="panel">
+          <h3 id="assignBoxTitle">असाइनमेंट चक्र व फ़्रंट-पेज सहायता</h3>
+          <p class="section-sub" id="assignBoxSub">अपना सत्र चुनें और जमा करने से पहले आवश्यक विवरण नोट करें।</p>
+
+          <div class="form-group" style="margin-top: 10px;">
+            <label for="sessionSelect" id="lblSession">एडमिशन / असाइनमेंट चक्र</label>
+            <select id="sessionSelect" class="form-control" onchange="updateSessionHint()">
+              <option value="july">जुलाई सत्र (सामान्यतः 30 सितंबर तक)</option>
+              <option value="january">जनवरी सत्र (सामान्यतः 31 मार्च तक)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="studentCourseInput" id="lblCourseCode">कोर्स कोड</label>
+            <input type="text" id="studentCourseInput" class="form-control" placeholder="जैसे: BLI-221 या MLI-101" />
+          </div>
+
+          <button type="button" class="btn btn-primary" onclick="updateSessionHint()" id="btnCheckAssign">
+            असाइनमेंट निर्देश देखें
+          </button>
+
+          <div class="notice-box" id="sessionHintBox">
+            चुना गया सत्र: <strong>जुलाई सत्र</strong>। हमेशा आधिकारिक IGNOU वेबसाइट से नवीनतम प्रश्न-पत्र और स्पष्ट हस्तलिखित शीट्स ही उपयोग करें।
+          </div>
+        </div>
+
+        <div class="panel" id="optional-pro">
+          <span class="pro-badge" id="proBadge">वैकल्पिक (OPTIONAL)</span>
+          <h3 id="proBoxTitle">वैकल्पिक स्टडी गाइड / असाइनमेंट सहायता</h3>
+          <p class="section-sub" id="proBoxSub">
+            आधिकारिक IGNOU सामग्री व लिंक्स सभी के लिए खुले हैं। यदि आप अतिरिक्त संक्षिप्त नोट्स या गाइड लेना चाहें तो यह विकल्प ऐच्छिक है।
+          </p>
+
+          <div class="form-group" style="margin-top: 10px;">
+            <label for="planSelect" id="lblPlan">वैकल्पिक पैक चुनें</label>
+            <select id="planSelect" class="form-control">
+              <option value="BLIS_GUIDE">BLIS स्टडी नोट्स व गाइड पैक (वैकल्पिक)</option>
+              <option value="MLIS_GUIDE">MLIS स्टडी नोट्स व गाइड पैक (वैकल्पिक)</option>
+              <option value="ASSIGNMENT_PACK">असाइनमेंट तैयारी मार्गदर्शिका (वैकल्पिक)</option>
+            </select>
+          </div>
+
+          <button type="button" class="btn btn-soft" onclick="simulateOptionalCheckout()" id="btnOptionalDemo">
+            वैकल्पिक चयन का प्रीव्यू देखें
+          </button>
+
+          <div class="notice-box" id="proStatusBox">
+            स्टेटस: <strong>निःशुल्क ब्राउज़िंग सक्रिय</strong>। किसी भी प्रकार का भुगतान पूर्णतः वैकल्पिक है।
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="disclaimer" id="disclaimerText">
+      <strong>सूचना / Disclaimer:</strong> यह एक स्वतंत्र शैक्षणिक सहायता प्रोटोटाइप है और IGNOU की आधिकारिक वेबसाइट नहीं है। आधिकारिक परिणाम, ग्रेड कार्ड, सत्रीय कार्य और स्व-अध्ययन सामग्री के लिए कृपया IGNOU के आधिकारिक पोर्टल पर जाएँ।
+    </div>
+  </main>
+
+  <footer>
+    <span id="footerText">IGNOU BLIS & MLIS Study Hub Prototype • Bilingual (हिन्दी / English) Open-Entry Layout</span>
+  </footer>
+
+  <script>
+    let currentLang = 'hi';
+    let currentProgramme = 'ALL';
+    let currentPortalFilter = 'all';
+
+    const portals = [
+      {
+        id: 'ignou-main',
+        cat: 'study',
+        grad: 'g-blue',
+        url: 'https://www.ignou.ac.in/',
+        title: { hi: 'IGNOU मुख्य वेबसाइट', en: 'IGNOU Official Website' },
+        desc: { hi: 'आधिकारिक सूचनाएँ, प्रवेश व मुख्य पोर्टल', en: 'Official announcements, admissions & main portal' },
+        cta: { hi: 'मुख्य साइट खोलें', en: 'Open Main Site' }
+      },
+      {
+        id: 'ignou-result',
+        cat: 'results',
+        grad: 'g-teal',
+        url: 'https://termendresult.ignou.ac.in/',
+        title: { hi: 'TEE परीक्षा परिणाम (Result)', en: 'Term-End Exam Result' },
+        desc: { hi: 'एनरोलमेंट नंबर से सत्रांत परीक्षा परिणाम देखें', en: 'Check TEE results using your Enrollment Number' },
+        cta: { hi: 'रिज़ल्ट देखें', en: 'Check Result' }
+      },
+      {
+        id: 'ignou-gradecard',
+        cat: 'results',
+        grad: 'g-indigo',
+        url: 'https://gradecard.ignou.ac.in/',
+        title: { hi: 'IGNOU ग्रेड कार्ड', en: 'IGNOU Grade Card' },
+        desc: { hi: 'थ्योरी, प्रैक्टिकल व असाइनमेंट अंक स्थिति', en: 'Theory, practical & assignment marks status' },
+        cta: { hi: 'ग्रेड कार्ड देखें', en: 'View Grade Card' }
+      },
+      {
+        id: 'ignou-assignments',
+        cat: 'study',
+        grad: 'g-amber',
+        url: 'https://webservices.ignou.ac.in/assignments/',
+        title: { hi: 'आधिकारिक असाइनमेंट प्रश्न-पत्र', en: 'Official Assignment Portal' },
+        desc: { hi: 'सत्रवार सत्रीय कार्य प्रश्न-पत्र डाउनलोड करें', en: 'Download session-wise assignment question papers' },
+        cta: { hi: 'असाइनमेंट पोर्टल', en: 'Assignment Portal' }
+      },
+      {
+        id: 'egyankosh',
+        cat: 'study',
+        grad: 'g-emerald',
+        url: 'https://egyankosh.ac.in/',
+        title: { hi: 'eGyanKosh डिजिटल रिपॉजिटरी', en: 'eGyanKosh Repository' },
+        desc: { hi: 'IGNOU स्व-अध्ययन सामग्री (SLM) संदर्भ', en: 'IGNOU Self-Learning Material reference repository' },
+        cta: { hi: 'eGyanKosh खोलें', en: 'Open eGyanKosh' }
+      },
+      {
+        id: 'samarth',
+        cat: 'results',
+        grad: 'g-slate',
+        url: 'https://ignou.samarth.edu.in/',
+        title: { hi: 'Samarth स्टूडेंट पोर्टल', en: 'Samarth Student Portal' },
+        desc: { hi: 'पंजीकरण, प्रोफ़ाइल व छात्र सेवाएँ', en: 'Student registration, profile & learner services' },
+        cta: { hi: 'Samarth खोलें', en: 'Open Samarth' }
+      }
+    ];
+
+    const courses = [
+      { code: 'BLI-221', prog: 'BLIS', type: 'THEORY', credits: 4, hi: 'पुस्तकालय, सूचना और समाज', en: 'Library, Information and Society' },
+      { code: 'BLI-222', prog: 'BLIS', type: 'THEORY', credits: 4, hi: 'सूचना स्रोत और सेवाएं', en: 'Information Sources and Services' },
+      { code: 'BLI-223', prog: 'BLIS', type: 'THEORY', credits: 4, hi: 'सूचना का संगठन और प्रबंधन', en: 'Organising and Managing Information' },
+      { code: 'BLI-224', prog: 'BLIS', type: 'PRACTICAL', credits: 4, hi: 'सूचना एवं संचार प्रौद्योगिकी के मूल तत्व', en: 'ICT Fundamentals' },
+      { code: 'BLI-225', prog: 'BLIS', type: 'THEORY', credits: 4, hi: 'संचार कौशल', en: 'Communication Skills' },
+      { code: 'BLIE-226', prog: 'BLIS', type: 'THEORY', credits: 4, hi: 'पुस्तकालय एवं सूचना केंद्र का प्रबंधन', en: 'Management of Library and Information Centre' },
+      { code: 'BLIE-227', prog: 'BLIS', type: 'PRACTICAL', credits: 4, hi: 'प्रलेख प्रसंस्करण अभ्यास', en: 'Document Processing Practice' },
+      { code: 'BLIE-228', prog: 'BLIS', type: 'THEORY', credits: 4, hi: 'सूचना उत्पाद और सेवाएं', en: 'Information Products and Services' },
+      { code: 'BLIE-229', prog: 'BLIS', type: 'PRACTICAL', credits: 4, hi: 'पुस्तकालयों में ICT', en: 'ICT in Libraries' },
+      { code: 'BLII-230', prog: 'BLIS', type: 'PROJECT', credits: 4, hi: 'इंटर्नशिप / प्रायोगिक घटक', en: 'Internship / Practical Component' },
+      { code: 'MLI-101', prog: 'MLIS', type: 'THEORY', credits: 4, hi: 'सूचना, संचार और समाज', en: 'Information, Communication and Society' },
+      { code: 'MLII-101', prog: 'MLIS', type: 'THEORY', credits: 4, hi: 'सूचना स्रोत, प्रणालियाँ और सेवाएं', en: 'Information Sources, Systems and Services' },
+      { code: 'MLI-102', prog: 'MLIS', type: 'THEORY', credits: 4, hi: 'पुस्तकालय एवं सूचना केंद्रों का प्रबंधन', en: 'Management of Library and Information Centres' },
+      { code: 'MLII-102', prog: 'MLIS', type: 'THEORY', credits: 4, hi: 'सूचना प्रसंस्करण और पुनर्प्राप्ति', en: 'Information Processing and Retrieval' },
+      { code: 'MLII-103', prog: 'MLIS', type: 'THEORY', credits: 4, hi: 'सूचना संचार प्रौद्योगिकियों के मूल तत्व', en: 'Fundamentals of Information Communication Technologies' },
+      { code: 'MLII-104', prog: 'MLIS', type: 'THEORY', credits: 4, hi: 'सूचना संचार प्रौद्योगिकियाँ: अनुप्रयोग', en: 'Information Communication Technologies: Applications' },
+      { code: 'MLIP-002', prog: 'MLIS', type: 'PROJECT', credits: 8, hi: 'परियोजना कार्य (प्रोजेक्ट)', en: 'Project' },
+      { code: 'MLIE-101', prog: 'MLIS', type: 'ELECTIVE', credits: 4, hi: 'पुस्तकालय सामग्री का परिरक्षण और संरक्षण', en: 'Preservation and Conservation of Library Materials' },
+      { code: 'MLIE-102', prog: 'MLIS', type: 'ELECTIVE', credits: 4, hi: 'अनुसंधान प्रविधि', en: 'Research Methodology' },
+      { code: 'MLIE-104', prog: 'MLIS', type: 'ELECTIVE', credits: 4, hi: 'तकनीकी लेखन', en: 'Technical Writing' },
+      { code: 'MLIE-105', prog: 'MLIS', type: 'ELECTIVE', credits: 4, hi: 'सूचनामिति और विज्ञानमिति', en: 'Informetrics and Scientometrics' }
+    ];
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.getElementById('btnHi').classList.toggle('active', lang === 'hi');
+      document.getElementById('btnEn').classList.toggle('active', lang === 'en');
+
+      const isHi = lang === 'hi';
+      document.getElementById('brandTitle').textContent = isHi ? 'IGNOU BLIS & MLIS पोर्टल' : 'IGNOU BLIS & MLIS Portal';
+      document.getElementById('navPortals').textContent = isHi ? 'IGNOU पोर्टल' : 'IGNOU Portals';
+      document.getElementById('navCourses').textContent = isHi ? 'कोर्सेज' : 'Courses';
+      document.getElementById('navAssignments').textContent = isHi ? 'असाइनमेंट' : 'Assignments';
+      document.getElementById('navPro').textContent = isHi ? 'वैकल्पिक प्रो' : 'Optional Pro';
+
+      document.getElementById('heroPill').textContent = isHi ? 'ओपन एक्सेस • बिना लॉगिन के देखें' : 'Open Access • Browse Without Login';
+      document.getElementById('heroHeading').textContent = isHi
+        ? 'IGNOU BLIS और MLIS विद्यार्थियों के लिए सरल व स्पष्ट अध्ययन मार्गदर्शिका'
+        : 'Clear & Accessible Study Guide for IGNOU BLIS & MLIS Learners';
+      document.getElementById('heroSubtext').textContent = isHi
+        ? 'यहाँ कोई ज़बरदस्ती लॉगिन नहीं है। आप सीधे BLIS और MLIS के सभी कोर्सेज देख सकते हैं, आधिकारिक IGNOU रिज़ल्ट, ग्रेड कार्ड व असाइनमेंट पोर्टल पर जा सकते हैं, और चाहें तो वैकल्पिक अध्ययन सहायता चुन सकते हैं।'
+        : 'No forced login walls. Browse BLIS and MLIS courses freely, jump to official IGNOU results, grade cards, and assignments, or explore optional study resources.';
+      document.getElementById('heroCtaCourses').textContent = isHi ? 'कोर्स ब्राउज़ करें' : 'Browse Courses';
+      document.getElementById('heroCtaPortals').textContent = isHi ? 'IGNOU रिज़ल्ट व ग्रेड कार्ड' : 'IGNOU Results & Grade Card';
+
+      document.getElementById('portalsTitle').textContent = isHi ? 'IGNOU आधिकारिक स्टूडेंट क्विक-एक्सेस' : 'IGNOU Official Student Quick Access';
+      document.getElementById('portalsSub').textContent = isHi
+        ? 'मुख्य वेबसाइट, सत्रांत परीक्षा परिणाम, ग्रेड कार्ड और असाइनमेंट लिंक नए टैब में खुलते हैं।'
+        : 'Main website, TEE results, grade card, and assignment links open in a new tab.';
+      document.getElementById('chipAll').textContent = isHi ? 'सभी' : 'All';
+      document.getElementById('chipResults').textContent = isHi ? 'रिज़ल्ट व ग्रेड कार्ड' : 'Results & Grade Card';
+      document.getElementById('chipStudy').textContent = isHi ? 'अध्ययन व असाइनमेंट' : 'Study & Assignments';
+
+      document.getElementById('coursesTitle').textContent = isHi ? 'BLIS और MLIS पाठ्यक्रम ब्राउज़र' : 'BLIS & MLIS Course Browser';
+      document.getElementById('coursesSub').textContent = isHi
+        ? 'प्रोग्राम चुनें या कोर्स कोड (जैसे BLI-221, BLIE-227, MLI-101) से खोजें।'
+        : 'Select a programme or search by course code (e.g., BLI-221, BLIE-227, MLI-101).';
+      document.getElementById('courseSearch').placeholder = isHi
+        ? 'कोर्स कोड या विषय खोजें (उदा. BLI-223, MLI-101)...'
+        : 'Search course code or title (e.g., BLI-223, MLI-101)...';
+
+      document.getElementById('assignBoxTitle').textContent = isHi ? 'असाइनमेंट चक्र व फ़्रंट-पेज सहायता' : 'Assignment Cycle & Guidance';
+      document.getElementById('assignBoxSub').textContent = isHi
+        ? 'अपना सत्र चुनें और जमा करने से पहले आवश्यक विवरण नोट करें।'
+        : 'Choose your cycle and review key details before submission.';
+      document.getElementById('lblSession').textContent = isHi ? 'एडमिशन / असाइनमेंट चक्र' : 'Admission / Assignment Cycle';
+      document.getElementById('lblCourseCode').textContent = isHi ? 'कोर्स कोड' : 'Course Code';
+      document.getElementById('btnCheckAssign').textContent = isHi ? 'असाइनमेंट निर्देश देखें' : 'Check Assignment Info';
+
+      document.getElementById('proBadge').textContent = isHi ? 'वैकल्पिक (OPTIONAL)' : 'OPTIONAL';
+      document.getElementById('proBoxTitle').textContent = isHi ? 'वैकल्पिक स्टडी गाइड / असाइनमेंट सहायता' : 'Optional Study Guide / Assistance';
+      document.getElementById('proBoxSub').textContent = isHi
+        ? 'आधिकारिक IGNOU सामग्री व लिंक्स सभी के लिए खुले हैं। यदि आप अतिरिक्त संक्षिप्त नोट्स या गाइड लेना चाहें तो यह विकल्प ऐच्छिक है।'
+        : 'Official IGNOU links and open resources are free. Optional study guides are strictly voluntary.';
+      document.getElementById('lblPlan').textContent = isHi ? 'वैकल्पिक पैक चुनें' : 'Select Optional Pack';
+      document.getElementById('btnOptionalDemo').textContent = isHi ? 'वैकल्पिक चयन का प्रीव्यू देखें' : 'Preview Optional Selection';
+
+      renderPortals();
+      renderCourses();
+      updateSessionHint();
+    }
+
+    function filterPortals(cat, btn) {
+      currentPortalFilter = cat;
+      document.querySelectorAll('#ignou-portals .chip').forEach((c) => c.classList.remove('active'));
+      btn.classList.add('active');
+      renderPortals();
+    }
+
+    function renderPortals() {
+      const grid = document.getElementById('portalGrid');
+      const filtered = portals.filter((p) => currentPortalFilter === 'all' || p.cat === currentPortalFilter);
+      grid.innerHTML = filtered
+        .map(
+          (p) => `
+          <div class="portal-card ${p.grad}">
+            <div>
+              <h3>${p.title[currentLang]}</h3>
+              <p>${p.desc[currentLang]}</p>
+            </div>
+            <a class="portal-link" href="${p.url}" target="_blank" rel="noopener noreferrer">
+              ${p.cta[currentLang]} ↗
+            </a>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    function setProgramme(prog, btn) {
+      currentProgramme = prog;
+      document.querySelectorAll('#courses .chip').forEach((c) => c.classList.remove('active'));
+      btn.classList.add('active');
+      renderCourses();
+    }
+
+    function renderCourses() {
+      const query = document.getElementById('courseSearch').value.trim().toLowerCase();
+      const grid = document.getElementById('courseGrid');
+
+      const list = courses.filter((c) => {
+        const matchesProg = currentProgramme === 'ALL' || c.prog === currentProgramme;
+        const matchesQuery =
+          !query ||
+          c.code.toLowerCase().includes(query) ||
+          c.hi.toLowerCase().includes(query) ||
+          c.en.toLowerCase().includes(query);
+        return matchesProg && matchesQuery;
+      });
+
+      grid.innerHTML = list
+        .map(
+          (c) => `
+          <div class="course-card">
+            <div>
+              <div class="course-top">
+                <span class="code-pill">${c.prog} • ${c.code}</span>
+                <span class="type-pill">${c.type}</span>
+              </div>
+              <div class="course-title">${c[currentLang]}</div>
+              <div class="course-meta">
+                ${currentLang === 'hi' ? `${c.en} • ${c.credits} क्रेडिट` : `${c.hi} • ${c.credits} Credits`}
+              </div>
+            </div>
+            <div>
+              <a href="https://egyankosh.ac.in/" target="_blank" rel="noopener noreferrer" class="btn btn-soft" style="width:100%;">
+                ${currentLang === 'hi' ? 'eGyanKosh संदर्भ देखें ↗' : 'View eGyanKosh Reference ↗'}
+              </a>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    function updateSessionHint() {
+      const session = document.getElementById('sessionSelect').value;
+      const code = document.getElementById('studentCourseInput').value.trim().toUpperCase();
+      const box = document.getElementById('sessionHintBox');
+      const codeLabel = code ? ` (${code})` : '';
+
+      if (currentLang === 'hi') {
+        const cycleText = session === 'july' ? 'जुलाई सत्र (सामान्यतः 30 सितंबर तक)' : 'जनवरी सत्र (सामान्यतः 31 मार्च तक)';
+        box.innerHTML = `चुना गया सत्र: <strong>${cycleText}</strong>${codeLabel}। आधिकारिक प्रश्न-पत्र और स्पष्ट हस्तलिखित उत्तर पुस्तिका का उपयोग करें।`;
+      } else {
+        const cycleText = session === 'july' ? 'July Cycle (typically due Sept 30)' : 'January Cycle (typically due Mar 31)';
+        box.innerHTML = `Selected Cycle: <strong>${cycleText}</strong>${codeLabel}. Always verify the latest question paper on IGNOU's official portal.`;
+      }
+    }
+
+    function simulateOptionalCheckout() {
+      const plan = document.getElementById('planSelect').value;
+      const box = document.getElementById('proStatusBox');
+      if (currentLang === 'hi') {
+        box.innerHTML = `वैकल्पिक पैक <strong>${plan}</strong> चुना गया है। लाइव होने पर सर्वर-सत्यापित पेमेंट गेटवे के माध्यम से यह विकल्प पूरी तरह वैकल्पिक रूप से उपलब्ध रहेगा।`;
+      } else {
+        box.innerHTML = `Optional pack <strong>${plan}</strong> selected. In production, checkout is verified server-side and remains strictly optional.`;
+      }
+    }
+
+    setLang('hi');
+  </script>
+</body>
+</html>
